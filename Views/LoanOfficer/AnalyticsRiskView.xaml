@@ -1,0 +1,611 @@
+<Page x:Class="OtfhaLoanSystem.Views.LoanOfficer.AnalyticsRiskView"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      mc:Ignorable="d" 
+      d:DesignHeight="1500" d:DesignWidth="1500"
+      Title="AnalyticsRiskView"
+      Background="#F8FAFC"
+      FontFamily="Segoe UI">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <Grid MaxWidth="1500" HorizontalAlignment="Center" Margin="30,20,30,40">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/> <!-- Breadcrumbs -->
+                <RowDefinition Height="Auto"/> <!-- Header Filter Bar -->
+                <RowDefinition Height="Auto"/> <!-- Section 1: Heatmap -->
+                <RowDefinition Height="Auto"/> <!-- Section 2: Charts -->
+                <RowDefinition Height="Auto"/> <!-- Section 3: Crop Table -->
+                <RowDefinition Height="Auto"/> <!-- Section 4: Anomalies -->
+                <RowDefinition Height="Auto"/> <!-- Section 5: Info Cards -->
+            </Grid.RowDefinitions>
+
+            <!-- BREADCRUMBS -->
+            <StackPanel Grid.Row="0" Margin="0,0,0,20">
+                <TextBlock Text="Home / Analytics &amp; Risk" Foreground="{StaticResource TextSecondaryBrush}" FontSize="12" Margin="0,0,0,5"/>
+                <TextBlock Text="Analytics &amp; Risk Dashboard" Foreground="{StaticResource TextPrimaryBrush}" FontSize="24" FontWeight="Bold"/>
+            </StackPanel>
+
+            <!-- HEADER FILTER BAR -->
+            <Border Grid.Row="1" Background="White" CornerRadius="12" Padding="20" Margin="0,0,0,24">
+                <Border.Effect>
+                    <DropShadowEffect Color="#DDDDDD" BlurRadius="6" ShadowDepth="2" Direction="270" Opacity="0.1"/>
+                </Border.Effect>
+                <Grid>
+                    <StackPanel Orientation="Horizontal">
+                        <ComboBox Width="150" Height="38" Margin="0,0,15,0" Padding="10,0" VerticalContentAlignment="Center" BorderBrush="#E2E8F0" BorderThickness="1" SelectedIndex="0">
+                            <ComboBox.Resources>
+                                <Style TargetType="{x:Type Border}">
+                                    <Setter Property="CornerRadius" Value="6"/>
+                                </Style>
+                            </ComboBox.Resources>
+                            <ComboBoxItem Content="All Regions"/>
+                            <ComboBoxItem Content="Somerland"/>
+                            <ComboBoxItem Content="Eastwood"/>
+                        </ComboBox>
+                        <ComboBox Width="150" Height="38" Margin="0,0,15,0" Padding="10,0" VerticalContentAlignment="Center" BorderBrush="#E2E8F0" BorderThickness="1" SelectedIndex="0">
+                            <ComboBox.Resources>
+                                <Style TargetType="{x:Type Border}">
+                                    <Setter Property="CornerRadius" Value="6"/>
+                                </Style>
+                            </ComboBox.Resources>
+                            <ComboBoxItem Content="All Crops"/>
+                            <ComboBoxItem Content="Wheat"/>
+                            <ComboBoxItem Content="Cotton"/>
+                        </ComboBox>
+                        <ComboBox Width="120" Height="38" Padding="10,0" VerticalContentAlignment="Center" BorderBrush="#E2E8F0" BorderThickness="1" SelectedIndex="0">
+                            <ComboBox.Resources>
+                                <Style TargetType="{x:Type Border}">
+                                    <Setter Property="CornerRadius" Value="6"/>
+                                </Style>
+                            </ComboBox.Resources>
+                            <ComboBoxItem Content="2024"/>
+                            <ComboBoxItem Content="2023"/>
+                        </ComboBox>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                        <Button Content="Export to PDF" Background="#16A34A" Foreground="White" Padding="15,0" Height="38" BorderThickness="0" FontWeight="SemiBold" Margin="0,0,10,0">
+                            <Button.Resources>
+                                <Style TargetType="Border">
+                                    <Setter Property="CornerRadius" Value="6"/>
+                                </Style>
+                            </Button.Resources>
+                        </Button>
+                        <Button Content="Export to Excel" Background="#2563EB" Foreground="White" Padding="15,0" Height="38" BorderThickness="0" FontWeight="SemiBold">
+                            <Button.Resources>
+                                <Style TargetType="Border">
+                                    <Setter Property="CornerRadius" Value="6"/>
+                                </Style>
+                            </Button.Resources>
+                        </Button>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- SECTION 1: REGIONAL RISK HEATMAP -->
+            <Border Grid.Row="2" Background="White" CornerRadius="12" Padding="20" Margin="0,0,0,24">
+                <Border.Effect>
+                    <DropShadowEffect Color="#DDDDDD" BlurRadius="6" ShadowDepth="2" Direction="270" Opacity="0.1"/>
+                </Border.Effect>
+                <StackPanel>
+                    <TextBlock Text="Regional Risk Heatmap" FontSize="22" FontWeight="SemiBold" Foreground="#111827" Margin="0,0,0,20"/>
+                    
+                    <Grid Margin="0,0,0,20">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="15"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="15"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="15"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="15"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="15"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <!-- Somerland (Green) -->
+                        <Border Grid.Column="0" Background="#DCFCE7" CornerRadius="8" Height="110" Padding="15">
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="Somerland" Foreground="#166534" FontSize="14" FontWeight="SemiBold"/>
+                                <TextBlock Text="4.9%" Foreground="#15803D" FontSize="28" FontWeight="Bold" Margin="0,5"/>
+                                <TextBlock Text="Avg Score 728" Foreground="#166534" FontSize="12" Opacity="0.8"/>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Eastwood (Green) -->
+                        <Border Grid.Column="2" Background="#DCFCE7" CornerRadius="8" Height="110" Padding="15">
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="Eastwood" Foreground="#166534" FontSize="14" FontWeight="SemiBold"/>
+                                <TextBlock Text="4.2%" Foreground="#15803D" FontSize="28" FontWeight="Bold" Margin="0,5"/>
+                                <TextBlock Text="Avg Score 745" Foreground="#166534" FontSize="12" Opacity="0.8"/>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Buthara (Red) -->
+                        <Border Grid.Column="4" Background="#FEE2E2" CornerRadius="8" Height="110" Padding="15">
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="Buthara" Foreground="#991B1B" FontSize="14" FontWeight="SemiBold"/>
+                                <TextBlock Text="9.6%" Foreground="#DC2626" FontSize="28" FontWeight="Bold" Margin="0,5"/>
+                                <TextBlock Text="Avg Score 612" Foreground="#991B1B" FontSize="12" Opacity="0.8"/>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Fangrad (Yellow) -->
+                        <Border Grid.Column="6" Background="#FEF9C3" CornerRadius="8" Height="110" Padding="15">
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="Fangrad" Foreground="#854D0E" FontSize="14" FontWeight="SemiBold"/>
+                                <TextBlock Text="5.1%" Foreground="#CA8A04" FontSize="28" FontWeight="Bold" Margin="0,5"/>
+                                <TextBlock Text="Avg Score 698" Foreground="#854D0E" FontSize="12" Opacity="0.8"/>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Andrim (Green) -->
+                        <Border Grid.Column="8" Background="#DCFCE7" CornerRadius="8" Height="110" Padding="15">
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="Andrim" Foreground="#166534" FontSize="14" FontWeight="SemiBold"/>
+                                <TextBlock Text="4.2%" Foreground="#15803D" FontSize="28" FontWeight="Bold" Margin="0,5"/>
+                                <TextBlock Text="Avg Score 733" Foreground="#166534" FontSize="12" Opacity="0.8"/>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Nornhaven (Yellow) -->
+                        <Border Grid.Column="10" Background="#FEF9C3" CornerRadius="8" Height="110" Padding="15">
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="Nornhaven" Foreground="#854D0E" FontSize="14" FontWeight="SemiBold"/>
+                                <TextBlock Text="5.6%" Foreground="#CA8A04" FontSize="28" FontWeight="Bold" Margin="0,5"/>
+                                <TextBlock Text="Avg Score 685" Foreground="#854D0E" FontSize="12" Opacity="0.8"/>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+
+                    <!-- Legend -->
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                        <StackPanel Orientation="Horizontal" Margin="0,0,20,0">
+                            <Ellipse Width="10" Height="10" Fill="#22C55E" Margin="0,0,8,0"/>
+                            <TextBlock Text="Low Risk (0-5%)" Foreground="#6B7280" FontSize="12"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,20,0">
+                            <Ellipse Width="10" Height="10" Fill="#FACC15" Margin="0,0,8,0"/>
+                            <TextBlock Text="Medium (5-7%)" Foreground="#6B7280" FontSize="12"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <Ellipse Width="10" Height="10" Fill="#DC2626" Margin="0,0,8,0"/>
+                            <TextBlock Text="High (7%+)" Foreground="#6B7280" FontSize="12"/>
+                        </StackPanel>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- SECTION 2: CHARTS -->
+            <Grid Grid.Row="3" Margin="0,0,0,24">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="24"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Loan Type Performance (Bar Chart) -->
+                <Border Grid.Column="0" Background="White" CornerRadius="12" Padding="20">
+                    <Border.Effect>
+                        <DropShadowEffect Color="#DDDDDD" BlurRadius="6" ShadowDepth="2" Direction="270" Opacity="0.1"/>
+                    </Border.Effect>
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <TextBlock Text="Loan Type Performance" FontSize="22" FontWeight="SemiBold" Foreground="#111827" Margin="0,0,0,20"/>
+
+                        <Grid Grid.Row="1" Height="200" VerticalAlignment="Bottom">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <!-- Crop Production -->
+                            <StackPanel Grid.Column="0" VerticalAlignment="Bottom" Margin="5,0">
+                                <Grid Height="180" VerticalAlignment="Bottom">
+                                    <Border Width="30" Height="140" Background="#22C55E" CornerRadius="4" VerticalAlignment="Bottom" Margin="0,0,10,0"/>
+                                    <Border Width="10" Height="20" Background="#DC2626" CornerRadius="2" VerticalAlignment="Bottom" HorizontalAlignment="Right" Margin="0,0,10,0"/>
+                                </Grid>
+                                <TextBlock Text="Crop Prod" FontSize="11" Foreground="#6B7280" TextAlignment="Center" Margin="0,5,0,0"/>
+                            </StackPanel>
+
+                            <!-- Equipment -->
+                            <StackPanel Grid.Column="1" VerticalAlignment="Bottom" Margin="5,0">
+                                <Grid Height="180" VerticalAlignment="Bottom">
+                                    <Border Width="30" Height="100" Background="#22C55E" CornerRadius="4" VerticalAlignment="Bottom" Margin="0,0,10,0"/>
+                                    <Border Width="10" Height="5" Background="#DC2626" CornerRadius="2" VerticalAlignment="Bottom" HorizontalAlignment="Right" Margin="0,0,10,0"/>
+                                </Grid>
+                                <TextBlock Text="Equipment" FontSize="11" Foreground="#6B7280" TextAlignment="Center" Margin="0,5,0,0"/>
+                            </StackPanel>
+
+                            <!-- Livestock -->
+                            <StackPanel Grid.Column="2" VerticalAlignment="Bottom" Margin="5,0">
+                                <Grid Height="180" VerticalAlignment="Bottom">
+                                    <Border Width="30" Height="120" Background="#22C55E" CornerRadius="4" VerticalAlignment="Bottom" Margin="0,0,10,0"/>
+                                    <Border Width="10" Height="15" Background="#DC2626" CornerRadius="2" VerticalAlignment="Bottom" HorizontalAlignment="Right" Margin="0,0,10,0"/>
+                                </Grid>
+                                <TextBlock Text="Livestock" FontSize="11" Foreground="#6B7280" TextAlignment="Center" Margin="0,5,0,0"/>
+                            </StackPanel>
+
+                            <!-- Working Capital -->
+                            <StackPanel Grid.Column="3" VerticalAlignment="Bottom" Margin="5,0">
+                                <Grid Height="180" VerticalAlignment="Bottom">
+                                    <Border Width="30" Height="80" Background="#22C55E" CornerRadius="4" VerticalAlignment="Bottom" Margin="0,0,10,0"/>
+                                    <Border Width="10" Height="8" Background="#DC2626" CornerRadius="2" VerticalAlignment="Bottom" HorizontalAlignment="Right" Margin="0,0,10,0"/>
+                                </Grid>
+                                <TextBlock Text="Working Cap" FontSize="11" Foreground="#6B7280" TextAlignment="Center" Margin="0,5,0,0"/>
+                            </StackPanel>
+
+                            <!-- Land Improvement -->
+                            <StackPanel Grid.Column="4" VerticalAlignment="Bottom" Margin="5,0">
+                                <Grid Height="180" VerticalAlignment="Bottom">
+                                    <Border Width="30" Height="60" Background="#22C55E" CornerRadius="4" VerticalAlignment="Bottom" Margin="0,0,10,0"/>
+                                    <Border Width="10" Height="2" Background="#DC2626" CornerRadius="2" VerticalAlignment="Bottom" HorizontalAlignment="Right" Margin="0,0,10,0"/>
+                                </Grid>
+                                <TextBlock Text="Land Imp" FontSize="11" Foreground="#6B7280" TextAlignment="Center" Margin="0,5,0,0"/>
+                            </StackPanel>
+                        </Grid>
+                    </Grid>
+                </Border>
+
+                <!-- Default vs Paid Comparison (Line Chart) -->
+                <Border Grid.Column="2" Background="White" CornerRadius="12" Padding="20">
+                    <Border.Effect>
+                        <DropShadowEffect Color="#DDDDDD" BlurRadius="6" ShadowDepth="2" Direction="270" Opacity="0.1"/>
+                    </Border.Effect>
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <TextBlock Text="Default vs Paid Comparison" FontSize="22" FontWeight="SemiBold" Foreground="#111827" Margin="0,0,0,20"/>
+
+                        <Grid Grid.Row="1" Height="200">
+                            <!-- Y Axis Grid Lines -->
+                            <StackPanel VerticalAlignment="Stretch" Margin="0,0,0,20">
+                                <Border BorderBrush="#F1F5F9" BorderThickness="0,0,0,1" Height="40"/>
+                                <Border BorderBrush="#F1F5F9" BorderThickness="0,0,0,1" Height="40"/>
+                                <Border BorderBrush="#F1F5F9" BorderThickness="0,0,0,1" Height="40"/>
+                                <Border BorderBrush="#F1F5F9" BorderThickness="0,0,0,1" Height="40"/>
+                                <Border BorderBrush="#F1F5F9" BorderThickness="0,0,0,1" Height="40"/>
+                            </StackPanel>
+
+                            <Canvas Margin="20,0">
+                                <!-- Paid on Time (Green) -->
+                                <Polyline Points="0,150 100,120 200,100 300,60 400,40 500,20" Stroke="#22C55E" StrokeThickness="3"/>
+                                <!-- Defaulted (Red) -->
+                                <Polyline Points="0,180 100,175 200,170 300,165 400,168 500,160" Stroke="#DC2626" StrokeThickness="3"/>
+                            </Canvas>
+
+                            <!-- X Axis Labels -->
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Bottom" Margin="10,0,0,0">
+                                <TextBlock Text="Jan" Width="85" TextAlignment="Center" Foreground="#9CA3AF" FontSize="11"/>
+                                <TextBlock Text="Feb" Width="85" TextAlignment="Center" Foreground="#9CA3AF" FontSize="11"/>
+                                <TextBlock Text="Mar" Width="85" TextAlignment="Center" Foreground="#9CA3AF" FontSize="11"/>
+                                <TextBlock Text="Apr" Width="85" TextAlignment="Center" Foreground="#9CA3AF" FontSize="11"/>
+                                <TextBlock Text="May" Width="85" TextAlignment="Center" Foreground="#9CA3AF" FontSize="11"/>
+                                <TextBlock Text="Jun" Width="85" TextAlignment="Center" Foreground="#9CA3AF" FontSize="11"/>
+                            </StackPanel>
+                            
+                            <!-- Legend -->
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Top" HorizontalAlignment="Right">
+                                <StackPanel Orientation="Horizontal" Margin="0,0,15,0">
+                                    <Ellipse Width="8" Height="8" Fill="#22C55E" Margin="0,0,5,0"/>
+                                    <TextBlock Text="Paid" FontSize="10" Foreground="#6B7280"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <Ellipse Width="8" Height="8" Fill="#DC2626" Margin="0,0,5,0"/>
+                                    <TextBlock Text="Defaulted" FontSize="10" Foreground="#6B7280"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </Grid>
+                    </Grid>
+                </Border>
+            </Grid>
+
+            <!-- SECTION 3: CROP-BASED LENDING PERFORMANCE -->
+            <Border Grid.Row="4" Background="White" CornerRadius="12" Padding="20" Margin="0,0,0,24">
+                <Border.Effect>
+                    <DropShadowEffect Color="#DDDDDD" BlurRadius="6" ShadowDepth="2" Direction="270" Opacity="0.1"/>
+                </Border.Effect>
+                <StackPanel>
+                    <TextBlock Text="Crop-Based Lending Performance" FontSize="22" FontWeight="SemiBold" Foreground="#111827" Margin="0,0,0,20"/>
+
+                    <!-- Table Header -->
+                    <Grid Background="#F8FAFC" Height="40">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="2*"/>
+                            <ColumnDefinition Width="1*"/>
+                            <ColumnDefinition Width="1.5*"/>
+                            <ColumnDefinition Width="1*"/>
+                            <ColumnDefinition Width="1.5*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="Crop Type" Grid.Column="0" VerticalAlignment="Center" Margin="15,0" FontWeight="SemiBold" Foreground="#6B7280"/>
+                        <TextBlock Text="Total Loans" Grid.Column="1" VerticalAlignment="Center" FontWeight="SemiBold" Foreground="#6B7280"/>
+                        <TextBlock Text="Avg Amount" Grid.Column="2" VerticalAlignment="Center" FontWeight="SemiBold" Foreground="#6B7280"/>
+                        <TextBlock Text="Default Rate" Grid.Column="3" VerticalAlignment="Center" FontWeight="SemiBold" Foreground="#6B7280"/>
+                        <TextBlock Text="Performance" Grid.Column="4" VerticalAlignment="Center" FontWeight="SemiBold" Foreground="#6B7280"/>
+                    </Grid>
+
+                    <!-- Row 1: Wheat -->
+                    <Grid Height="50" Background="White">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="2*"/>
+                            <ColumnDefinition Width="1*"/>
+                            <ColumnDefinition Width="1.5*"/>
+                            <ColumnDefinition Width="1*"/>
+                            <ColumnDefinition Width="1.5*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="Wheat" Grid.Column="0" VerticalAlignment="Center" Margin="15,0" FontWeight="SemiBold" Foreground="#111827"/>
+                        <TextBlock Text="345" Grid.Column="1" VerticalAlignment="Center" Foreground="#374151"/>
+                        <TextBlock Text="$18,000" Grid.Column="2" VerticalAlignment="Center" Foreground="#374151"/>
+                        <TextBlock Text="4.2%" Grid.Column="3" VerticalAlignment="Center" Foreground="#374151"/>
+                        <ProgressBar Grid.Column="4" Value="90" Height="8" Foreground="#22C55E" Background="#F1F5F9" BorderThickness="0" Margin="0,0,20,0">
+                            <ProgressBar.Resources>
+                                <Style TargetType="Border">
+                                    <Setter Property="CornerRadius" Value="4"/>
+                                </Style>
+                            </ProgressBar.Resources>
+                        </ProgressBar>
+                    </Grid>
+                    <Border BorderBrush="#F1F5F9" BorderThickness="0,0,0,1"/>
+
+                    <!-- Row 2: Cotton -->
+                    <Grid Height="50" Background="White">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="2*"/>
+                            <ColumnDefinition Width="1*"/>
+                            <ColumnDefinition Width="1.5*"/>
+                            <ColumnDefinition Width="1*"/>
+                            <ColumnDefinition Width="1.5*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="Cotton" Grid.Column="0" VerticalAlignment="Center" Margin="15,0" FontWeight="SemiBold" Foreground="#111827"/>
+                        <TextBlock Text="218" Grid.Column="1" VerticalAlignment="Center" Foreground="#374151"/>
+                        <TextBlock Text="$12,200" Grid.Column="2" VerticalAlignment="Center" Foreground="#374151"/>
+                        <TextBlock Text="6.8%" Grid.Column="3" VerticalAlignment="Center" Foreground="#374151"/>
+                        <ProgressBar Grid.Column="4" Value="60" Height="8" Foreground="#FACC15" Background="#F1F5F9" BorderThickness="0" Margin="0,0,20,0">
+                             <ProgressBar.Resources>
+                                <Style TargetType="Border">
+                                    <Setter Property="CornerRadius" Value="4"/>
+                                </Style>
+                            </ProgressBar.Resources>
+                        </ProgressBar>
+                    </Grid>
+                    <Border BorderBrush="#F1F5F9" BorderThickness="0,0,0,1"/>
+
+                    <!-- Row 3: Vegetables -->
+                    <Grid Height="50" Background="White">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="2*"/>
+                            <ColumnDefinition Width="1*"/>
+                            <ColumnDefinition Width="1.5*"/>
+                            <ColumnDefinition Width="1*"/>
+                            <ColumnDefinition Width="1.5*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="Vegetables" Grid.Column="0" VerticalAlignment="Center" Margin="15,0" FontWeight="SemiBold" Foreground="#111827"/>
+                        <TextBlock Text="257" Grid.Column="1" VerticalAlignment="Center" Foreground="#374151"/>
+                        <TextBlock Text="$12,000" Grid.Column="2" VerticalAlignment="Center" Foreground="#374151"/>
+                        <TextBlock Text="3.1%" Grid.Column="3" VerticalAlignment="Center" Foreground="#374151"/>
+                        <ProgressBar Grid.Column="4" Value="95" Height="8" Foreground="#22C55E" Background="#F1F5F9" BorderThickness="0" Margin="0,0,20,0">
+                             <ProgressBar.Resources>
+                                <Style TargetType="Border">
+                                    <Setter Property="CornerRadius" Value="4"/>
+                                </Style>
+                            </ProgressBar.Resources>
+                        </ProgressBar>
+                    </Grid>
+                    <Border BorderBrush="#F1F5F9" BorderThickness="0,0,0,1"/>
+
+                    <!-- Row 4: Fruits -->
+                    <Grid Height="50" Background="White">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="2*"/>
+                            <ColumnDefinition Width="1*"/>
+                            <ColumnDefinition Width="1.5*"/>
+                            <ColumnDefinition Width="1*"/>
+                            <ColumnDefinition Width="1.5*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="Fruits" Grid.Column="0" VerticalAlignment="Center" Margin="15,0" FontWeight="SemiBold" Foreground="#111827"/>
+                        <TextBlock Text="189" Grid.Column="1" VerticalAlignment="Center" Foreground="#374151"/>
+                        <TextBlock Text="$15,200" Grid.Column="2" VerticalAlignment="Center" Foreground="#374151"/>
+                        <TextBlock Text="5.1%" Grid.Column="3" VerticalAlignment="Center" Foreground="#374151"/>
+                        <ProgressBar Grid.Column="4" Value="75" Height="8" Foreground="#FACC15" Background="#F1F5F9" BorderThickness="0" Margin="0,0,20,0">
+                             <ProgressBar.Resources>
+                                <Style TargetType="Border">
+                                    <Setter Property="CornerRadius" Value="4"/>
+                                </Style>
+                            </ProgressBar.Resources>
+                        </ProgressBar>
+                    </Grid>
+                    <Border BorderBrush="#F1F5F9" BorderThickness="0,0,0,1"/>
+
+                    <!-- Row 5: Mixed -->
+                    <Grid Height="50" Background="White">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="2*"/>
+                            <ColumnDefinition Width="1*"/>
+                            <ColumnDefinition Width="1.5*"/>
+                            <ColumnDefinition Width="1*"/>
+                            <ColumnDefinition Width="1.5*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="Mixed" Grid.Column="0" VerticalAlignment="Center" Margin="15,0" FontWeight="SemiBold" Foreground="#111827"/>
+                        <TextBlock Text="234" Grid.Column="1" VerticalAlignment="Center" Foreground="#374151"/>
+                        <TextBlock Text="$16,400" Grid.Column="2" VerticalAlignment="Center" Foreground="#374151"/>
+                        <TextBlock Text="4.8%" Grid.Column="3" VerticalAlignment="Center" Foreground="#374151"/>
+                        <ProgressBar Grid.Column="4" Value="80" Height="8" Foreground="#22C55E" Background="#F1F5F9" BorderThickness="0" Margin="0,0,20,0">
+                             <ProgressBar.Resources>
+                                <Style TargetType="Border">
+                                    <Setter Property="CornerRadius" Value="4"/>
+                                </Style>
+                            </ProgressBar.Resources>
+                        </ProgressBar>
+                    </Grid>
+
+                    <!-- Highlight Boxes -->
+                    <Grid Margin="0,20,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="20"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="20"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Border Grid.Column="0" Background="#F0FDF4" CornerRadius="8" Padding="15">
+                            <StackPanel>
+                                <TextBlock Text="Best Performing" FontSize="12" Foreground="#6B7280"/>
+                                <TextBlock Text="Vegetables (3.1%)" FontSize="16" FontWeight="Bold" Foreground="#166534" Margin="0,5,0,0"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Grid.Column="2" Background="#EFF6FF" CornerRadius="8" Padding="15">
+                            <StackPanel>
+                                <TextBlock Text="Most Popular" FontSize="12" Foreground="#6B7280"/>
+                                <TextBlock Text="Wheat (345 loans)" FontSize="16" FontWeight="Bold" Foreground="#1E40AF" Margin="0,5,0,0"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Grid.Column="4" Background="#FEF2F2" CornerRadius="8" Padding="15">
+                            <StackPanel>
+                                <TextBlock Text="Highest Risk" FontSize="12" Foreground="#6B7280"/>
+                                <TextBlock Text="Cotton (6.8%)" FontSize="16" FontWeight="Bold" Foreground="#991B1B" Margin="0,5,0,0"/>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- SECTION 4: AI ANOMALY DETECTION -->
+            <Border Grid.Row="5" Background="White" CornerRadius="12" Padding="20" Margin="0,0,0,24">
+                <Border.Effect>
+                    <DropShadowEffect Color="#DDDDDD" BlurRadius="6" ShadowDepth="2" Direction="270" Opacity="0.1"/>
+                </Border.Effect>
+                <StackPanel>
+                    <Grid Margin="0,0,0,20">
+                        <TextBlock Text="AI Anomaly Detection" FontSize="22" FontWeight="SemiBold" Foreground="#111827"/>
+                        <Button Content="View All Alerts" HorizontalAlignment="Right" Background="Transparent" Foreground="#FACC15" BorderThickness="0" FontWeight="Bold" Cursor="Hand"/>
+                    </Grid>
+
+                    <!-- Alert 1 -->
+                    <Border Background="#FEFCE8" CornerRadius="8" Padding="15" Margin="0,0,0,10" BorderBrush="#FEF9C3" BorderThickness="1">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <Ellipse Width="10" Height="10" Fill="#FACC15" VerticalAlignment="Center" Margin="0,0,15,0"/>
+                            <StackPanel Grid.Column="1">
+                                <TextBlock Text="Unusual Payment Pattern" FontWeight="Bold" Foreground="#854D0E"/>
+                                <TextBlock Text="Detected irregular repayment intervals for Farmer ID #8821" FontSize="12" Foreground="#713F12"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="2" HorizontalAlignment="Right">
+                                <TextBlock Text="Medium Risk" FontSize="11" FontWeight="Bold" Foreground="#854D0E" HorizontalAlignment="Right"/>
+                                <TextBlock Text="2024-10-29" FontSize="11" Foreground="#A16207" HorizontalAlignment="Right"/>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+
+                    <!-- Alert 2 -->
+                    <Border Background="#EFF6FF" CornerRadius="8" Padding="15" Margin="0,0,0,10" BorderBrush="#DBEAFE" BorderThickness="1">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <Ellipse Width="10" Height="10" Fill="#2563EB" VerticalAlignment="Center" Margin="0,0,15,0"/>
+                            <StackPanel Grid.Column="1">
+                                <TextBlock Text="Document Inconsistency" FontWeight="Bold" Foreground="#1E40AF"/>
+                                <TextBlock Text="Mismatch in land size reported vs satellite data" FontSize="12" Foreground="#1E3A8A"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="2" HorizontalAlignment="Right">
+                                <TextBlock Text="Low Risk" FontSize="11" FontWeight="Bold" Foreground="#1E40AF" HorizontalAlignment="Right"/>
+                                <TextBlock Text="2024-10-16" FontSize="11" Foreground="#1D4ED8" HorizontalAlignment="Right"/>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+
+                    <!-- Alert 3 -->
+                    <Border Background="#FEF2F2" CornerRadius="8" Padding="15" BorderBrush="#FEE2E2" BorderThickness="1">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <Ellipse Width="10" Height="10" Fill="#DC2626" VerticalAlignment="Center" Margin="0,0,15,0"/>
+                            <StackPanel Grid.Column="1">
+                                <TextBlock Text="Rapid Loan Requests" FontWeight="Bold" Foreground="#991B1B"/>
+                                <TextBlock Text="Multiple high-value loan requests within 24 hours" FontSize="12" Foreground="#7F1D1D"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="2" HorizontalAlignment="Right">
+                                <TextBlock Text="High Risk" FontSize="11" FontWeight="Bold" Foreground="#991B1B" HorizontalAlignment="Right"/>
+                                <TextBlock Text="2024-10-13" FontSize="11" Foreground="#B91C1C" HorizontalAlignment="Right"/>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                    
+                    <TextBlock Text="3 anomalies detected this month" FontSize="12" Foreground="#6B7280" Margin="0,15,0,0" HorizontalAlignment="Center"/>
+                </StackPanel>
+            </Border>
+
+            <!-- SECTION 5: BOTTOM INFO CARDS -->
+            <Grid Grid.Row="6">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="24"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="24"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Card 1 -->
+                <Border Grid.Column="0" Background="White" CornerRadius="12" Padding="20">
+                    <Border.Effect>
+                        <DropShadowEffect Color="#DDDDDD" BlurRadius="6" ShadowDepth="2" Direction="270" Opacity="0.1"/>
+                    </Border.Effect>
+                    <StackPanel>
+                        <TextBlock Text="Farmlife Health" FontSize="14" Foreground="#6B7280"/>
+                        <TextBlock Text="94.6%" FontSize="28" FontWeight="Bold" Foreground="#111827" Margin="0,5"/>
+                        <TextBlock Text="+2.1% from last month" FontSize="12" Foreground="#16A34A"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Card 2 -->
+                <Border Grid.Column="2" Background="White" CornerRadius="12" Padding="20">
+                    <Border.Effect>
+                        <DropShadowEffect Color="#DDDDDD" BlurRadius="6" ShadowDepth="2" Direction="270" Opacity="0.1"/>
+                    </Border.Effect>
+                    <StackPanel>
+                        <TextBlock Text="Avg Credit Score" FontSize="14" Foreground="#6B7280"/>
+                        <TextBlock Text="748" FontSize="28" FontWeight="Bold" Foreground="#111827" Margin="0,5"/>
+                        <TextBlock Text="Across all regions" FontSize="12" Foreground="#6B7280"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Card 3 -->
+                <Border Grid.Column="4" Background="White" CornerRadius="12" Padding="20">
+                    <Border.Effect>
+                        <DropShadowEffect Color="#DDDDDD" BlurRadius="6" ShadowDepth="2" Direction="270" Opacity="0.1"/>
+                    </Border.Effect>
+                    <StackPanel>
+                        <TextBlock Text="Collection Rate" FontSize="14" Foreground="#6B7280"/>
+                        <TextBlock Text="86.9%" FontSize="28" FontWeight="Bold" Foreground="#111827" Margin="0,5"/>
+                        <TextBlock Text="Above Target" FontSize="12" Foreground="#16A34A"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+        </Grid>
+    </ScrollViewer>
+</Page>

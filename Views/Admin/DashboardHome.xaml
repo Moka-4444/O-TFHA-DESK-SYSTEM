@@ -1,0 +1,409 @@
+<Page x:Class="OtfhaLoanSystem.Views.Admin.DashboardHome"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      mc:Ignorable="d" 
+      d:DesignHeight="900" d:DesignWidth="1180"
+      FontFamily="Segoe UI">
+
+    <!-- Original dashboard content moved from AdminDashboard.xaml -->
+    <Grid Background="{StaticResource BackgroundBrush}">
+        <!-- MAIN CONTENT AREA -->
+        <Grid Margin="30,20,30,20">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/> <!-- Header -->
+                <RowDefinition Height="Auto"/> <!-- Breadcrumbs/Title -->
+                <RowDefinition Height="Auto"/> <!-- Stats Cards -->
+                <RowDefinition Height="*"/>    <!-- Charts Area -->
+            </Grid.RowDefinitions>
+
+            <!-- TOP HEADER -->
+            <Grid Grid.Row="0" Margin="0,0,0,20">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Search Bar -->
+                <Border Background="White" CornerRadius="8" Width="400" HorizontalAlignment="Left" Height="40">
+                    <Grid>
+                        <TextBlock Text="Search loans, farmers, applications..." VerticalAlignment="Center" Margin="40,0,0,0" Foreground="#AAAAAA"/>
+                        <Path Data="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" Fill="#AAAAAA" Width="16" Height="16" Margin="12,0,0,0" HorizontalAlignment="Left" Stretch="Uniform"/>
+                    </Grid>
+                </Border>
+
+                <!-- Right Side Icons -->
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                    <!-- Notification Bell -->
+                    <Border Width="40" Height="40" Background="Transparent" Margin="0,0,15,0">
+                        <Path Data="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2zm-2 1H8v-6c0-2.48 1.51-4.5 4-4.5s4 2.02 4 4.5v6z" Fill="#666666" Width="20" Height="20" Stretch="Uniform"/>
+                    </Border>
+
+                    <!-- User Profile -->
+                    <StackPanel Orientation="Horizontal">
+                        <Border Width="36" Height="36" CornerRadius="18" Background="#E0F2F1" Margin="0,0,10,0">
+                            <TextBlock Text="AU" Foreground="#00695C" FontWeight="Bold" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                        </Border>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="Admin User" FontWeight="SemiBold" FontSize="14" Foreground="{StaticResource TextPrimaryBrush}"/>
+                            <TextBlock Text="Head Branch" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}"/>
+                        </StackPanel>
+                    </StackPanel>
+                </StackPanel>
+            </Grid>
+
+            <!-- BREADCRUMBS & TITLE -->
+            <StackPanel Grid.Row="1" Margin="0,0,0,20">
+                <TextBlock Text="Home / Dashboard" Foreground="{StaticResource TextSecondaryBrush}" FontSize="12" Margin="0,0,0,5"/>
+                <TextBlock Text="Admin Dashboard" Foreground="{StaticResource TextPrimaryBrush}" FontSize="24" FontWeight="Bold"/>
+            </StackPanel>
+
+            <!-- STATS CARDS -->
+            <!-- Top Stats Section -->
+            <UniformGrid Grid.Row="2" Columns="4" Margin="0,0,-20,0">
+                <!-- Card 1 -->
+                <Border Style="{StaticResource CardStyle}">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <Grid>
+                            <Border Width="40" Height="40" CornerRadius="8" Background="#E8F5E9" HorizontalAlignment="Left">
+                                <Path Data="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z" Fill="#2E7D32" Width="20" Height="20" Stretch="Uniform"/>
+                            </Border>
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top">
+                                <Path Data="M7 14l5-5 5 5z" Fill="#4CAF50" Width="10" Height="10" Stretch="Uniform" Margin="0,0,4,0"/>
+                                <TextBlock Text="12%" Foreground="#4CAF50" FontWeight="Bold" FontSize="12"/>
+                            </StackPanel>
+                        </Grid>
+                        <TextBlock Grid.Row="1" Text="Total Active Loans" Foreground="{StaticResource TextSecondaryBrush}" FontSize="13" Margin="0,15,0,5"/>
+                        <TextBlock Grid.Row="2" Text="955" Foreground="{StaticResource TextPrimaryBrush}" FontSize="28" FontWeight="Bold"/>
+                    </Grid>
+                </Border>
+
+                <!-- Card 2 -->
+                <Border Style="{StaticResource CardStyle}">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <Grid>
+                            <Border Width="40" Height="40" CornerRadius="8" Background="#E3F2FD" HorizontalAlignment="Left">
+                                <Path Data="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z" Fill="#1565C0" Width="20" Height="20" Stretch="Uniform"/>
+                            </Border>
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top">
+                                <Path Data="M7 14l5-5 5 5z" Fill="#4CAF50" Width="10" Height="10" Stretch="Uniform" Margin="0,0,4,0"/>
+                                <TextBlock Text="8%" Foreground="#4CAF50" FontWeight="Bold" FontSize="12"/>
+                            </StackPanel>
+                        </Grid>
+                        <TextBlock Grid.Row="1" Text="Total Farmers" Foreground="{StaticResource TextSecondaryBrush}" FontSize="13" Margin="0,15,0,5"/>
+                        <TextBlock Grid.Row="2" Text="1,842" Foreground="{StaticResource TextPrimaryBrush}" FontSize="28" FontWeight="Bold"/>
+                    </Grid>
+                </Border>
+
+                <!-- Card 3 -->
+                <Border Style="{StaticResource CardStyle}">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <Grid>
+                            <Border Width="40" Height="40" CornerRadius="8" Background="#FBE9E7" HorizontalAlignment="Left">
+                                <Path Data="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z" Fill="#D84315" Width="20" Height="20" Stretch="Uniform"/>
+                            </Border>
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top">
+                                <Path Data="M7 10l5 5 5-5z" Fill="#D32F2F" Width="10" Height="10" Stretch="Uniform" Margin="0,0,4,0"/>
+                                <TextBlock Text="2%" Foreground="#D32F2F" FontWeight="Bold" FontSize="12"/>
+                            </StackPanel>
+                        </Grid>
+                        <TextBlock Grid.Row="1" Text="Default Rate" Foreground="{StaticResource TextSecondaryBrush}" FontSize="13" Margin="0,15,0,5"/>
+                        <TextBlock Grid.Row="2" Text="5.4%" Foreground="{StaticResource TextPrimaryBrush}" FontSize="28" FontWeight="Bold"/>
+                    </Grid>
+                </Border>
+
+                <!-- Card 4 -->
+                <Border Style="{StaticResource CardStyle}">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <Grid>
+                            <Border Width="40" Height="40" CornerRadius="8" Background="#F3E5F5" HorizontalAlignment="Left">
+                                <Path Data="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z" Fill="#7B1FA2" Width="20" Height="20" Stretch="Uniform"/>
+                            </Border>
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top">
+                                <Path Data="M7 14l5-5 5 5z" Fill="#4CAF50" Width="10" Height="10" Stretch="Uniform" Margin="0,0,4,0"/>
+                                <TextBlock Text="15%" Foreground="#4CAF50" FontWeight="Bold" FontSize="12"/>
+                            </StackPanel>
+                        </Grid>
+                        <TextBlock Grid.Row="1" Text="Total Disbursed (Jun)" Foreground="{StaticResource TextSecondaryBrush}" FontSize="13" Margin="0,15,0,5"/>
+                        <TextBlock Grid.Row="2" Text="$87,000" Foreground="{StaticResource TextPrimaryBrush}" FontSize="28" FontWeight="Bold"/>
+                    </Grid>
+                </Border>
+            </UniformGrid>
+
+            <!-- CHARTS AREA -->
+            <Grid Grid.Row="3">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="2*"/>
+                    <ColumnDefinition Width="1*"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- Monthly Loan Disbursement Chart -->
+                <Border Grid.Row="0" Grid.Column="0" Style="{StaticResource CardStyle}">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <Grid>
+                            <StackPanel>
+                                <TextBlock Text="Monthly Loan Disbursement" FontWeight="Bold" FontSize="16" Foreground="{StaticResource TextPrimaryBrush}"/>
+                                <TextBlock Text="Disbursed vs. Collected amounts" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}"/>
+                            </StackPanel>
+                            <Button Content="Export" HorizontalAlignment="Right" VerticalAlignment="Top" Padding="15,5" Background="White" BorderBrush="#DDDDDD" BorderThickness="1"/>
+                        </Grid>
+                        <!-- Placeholder Chart -->
+                        <Canvas Grid.Row="1" Margin="20">
+                            <!-- Axis Lines -->
+                            <Line X1="0" Y1="200" X2="600" Y2="200" Stroke="#EEEEEE" StrokeThickness="1"/>
+                            <Line X1="0" Y1="150" X2="600" Y2="150" Stroke="#EEEEEE" StrokeThickness="1"/>
+                            <Line X1="0" Y1="100" X2="600" Y2="100" Stroke="#EEEEEE" StrokeThickness="1"/>
+                            <Line X1="0" Y1="50" X2="600" Y2="50" Stroke="#EEEEEE" StrokeThickness="1"/>
+                            <Line X1="0" Y1="0" X2="0" Y2="200" Stroke="#EEEEEE" StrokeThickness="1"/>
+
+                            <!-- Data Lines (Approximation) -->
+                            <!-- Collected (Blue) -->
+                            <Polyline Points="0,150 100,140 200,130 300,110 400,105 500,90" Stroke="#4285F4" StrokeThickness="2"/>
+                            <!-- Disbursed (Green) -->
+                            <Polyline Points="0,130 100,110 200,115 300,80 400,90 500,60" Stroke="#0F9D58" StrokeThickness="2"/>
+
+                            <!-- Labels -->
+                            <TextBlock Canvas.Left="0" Canvas.Top="210" Text="Jan" FontSize="10" Foreground="#999"/>
+                            <TextBlock Canvas.Left="100" Canvas.Top="210" Text="Feb" FontSize="10" Foreground="#999"/>
+                            <TextBlock Canvas.Left="200" Canvas.Top="210" Text="Mar" FontSize="10" Foreground="#999"/>
+                            <TextBlock Canvas.Left="300" Canvas.Top="210" Text="Apr" FontSize="10" Foreground="#999"/>
+                            <TextBlock Canvas.Left="400" Canvas.Top="210" Text="May" FontSize="10" Foreground="#999"/>
+                            <TextBlock Canvas.Left="500" Canvas.Top="210" Text="Jun" FontSize="10" Foreground="#999"/>
+                            
+                            <!-- Legend -->
+                            <StackPanel Canvas.Left="200" Canvas.Top="230" Orientation="Horizontal">
+                                <Ellipse Width="8" Height="8" Fill="#4285F4" Margin="0,0,5,0"/>
+                                <TextBlock Text="Collected" FontSize="10" Margin="0,0,15,0"/>
+                                <Ellipse Width="8" Height="8" Fill="#0F9D58" Margin="0,0,5,0"/>
+                                <TextBlock Text="Disbursed" FontSize="10"/>
+                            </StackPanel>
+                        </Canvas>
+                    </Grid>
+                </Border>
+
+                <!-- Risk Heatmap (Donut) -->
+                <Border Grid.Row="0" Grid.Column="1" Style="{StaticResource CardStyle}" Margin="0,0,0,20">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <StackPanel>
+                            <TextBlock Text="Risk Heatmap" FontWeight="Bold" FontSize="16" Foreground="{StaticResource TextPrimaryBrush}"/>
+                            <TextBlock Text="Current portfolio distribution" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}"/>
+                        </StackPanel>
+                        
+                        <!-- Donut Chart Placeholder -->
+                        <Grid Grid.Row="1" HorizontalAlignment="Center" VerticalAlignment="Center" Width="140" Height="140">
+                             <!-- Green Segment (65%) -->
+                             <Path Data="M 70,0 A 70,70 0 1 1 0,70 L 20,70 A 50,50 0 1 0 70,20 Z" Fill="#00C853" RenderTransformOrigin="0.5,0.5">
+                                 <Path.RenderTransform>
+                                     <RotateTransform Angle="-90"/>
+                                 </Path.RenderTransform>
+                             </Path>
+                             <!-- Yellow Segment (25%) -->
+                             <Path Data="M 70,0 A 70,70 0 0 1 120,110 L 105,95 A 50,50 0 0 0 70,20 Z" Fill="#FFAB00" RenderTransformOrigin="0.5,0.5">
+                                  <Path.RenderTransform>
+                                     <RotateTransform Angle="144"/>
+                                 </Path.RenderTransform>
+                             </Path>
+                             <!-- Red Segment (10%) -->
+                             <Path Data="M 70,0 A 70,70 0 0 1 95,15 L 85,30 A 50,50 0 0 0 70,20 Z" Fill="#D50000" RenderTransformOrigin="0.5,0.5">
+                                 <Path.RenderTransform>
+                                     <RotateTransform Angle="234"/>
+                                 </Path.RenderTransform>
+                             </Path>
+                             <!-- Inner Circle for Donut effect -->
+                             <Ellipse Width="100" Height="100" Fill="White"/>
+                        </Grid>
+
+                        <!-- Legend -->
+                        <StackPanel Grid.Row="2" Margin="0,10,0,0">
+                            <Grid Margin="0,2">
+                                <StackPanel Orientation="Horizontal">
+                                    <Ellipse Width="8" Height="8" Fill="#00C853" Margin="0,0,8,0"/>
+                                    <TextBlock Text="Low Risk" FontSize="12"/>
+                                </StackPanel>
+                                <TextBlock Text="65%" HorizontalAlignment="Right" FontWeight="Bold"/>
+                            </Grid>
+                            <Grid Margin="0,2">
+                                <StackPanel Orientation="Horizontal">
+                                    <Ellipse Width="8" Height="8" Fill="#FFAB00" Margin="0,0,8,0"/>
+                                    <TextBlock Text="Medium Risk" FontSize="12"/>
+                                </StackPanel>
+                                <TextBlock Text="25%" HorizontalAlignment="Right" FontWeight="Bold"/>
+                            </Grid>
+                            <Grid Margin="0,2">
+                                <StackPanel Orientation="Horizontal">
+                                    <Ellipse Width="8" Height="8" Fill="#D50000" Margin="0,0,8,0"/>
+                                    <TextBlock Text="High Risk" FontSize="12"/>
+                                </StackPanel>
+                                <TextBlock Text="10%" HorizontalAlignment="Right" FontWeight="Bold"/>
+                            </Grid>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <!-- Branch Performance (Bar Chart) -->
+                <Border Grid.Row="1" Grid.Column="0" Style="{StaticResource CardStyle}">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <StackPanel>
+                            <TextBlock Text="Branch Performance" FontWeight="Bold" FontSize="16" Foreground="{StaticResource TextPrimaryBrush}"/>
+                            <TextBlock Text="Active loans and default rates by branch" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}"/>
+                        </StackPanel>
+                        
+                        <!-- Bar Chart Placeholder -->
+                        <UniformGrid Grid.Row="1" Columns="5" Margin="0,20,0,0" VerticalAlignment="Bottom" Height="150">
+                            <!-- Tashkent -->
+                            <StackPanel VerticalAlignment="Bottom">
+                                <Grid VerticalAlignment="Bottom">
+                                    <Rectangle Width="40" Height="120" Fill="#00796B" Margin="0,0,10,0" HorizontalAlignment="Left"/>
+                                    <Rectangle Width="40" Height="10" Fill="#E53935" Margin="10,0,0,0" HorizontalAlignment="Right"/>
+                                </Grid>
+                                <TextBlock Text="Tashkent" HorizontalAlignment="Center" FontSize="10" Margin="0,5,0,0"/>
+                            </StackPanel>
+                            <!-- Samarkand -->
+                            <StackPanel VerticalAlignment="Bottom">
+                                <Grid VerticalAlignment="Bottom">
+                                    <Rectangle Width="40" Height="90" Fill="#00796B" Margin="0,0,10,0" HorizontalAlignment="Left"/>
+                                    <Rectangle Width="40" Height="8" Fill="#E53935" Margin="10,0,0,0" HorizontalAlignment="Right"/>
+                                </Grid>
+                                <TextBlock Text="Samarkand" HorizontalAlignment="Center" FontSize="10" Margin="0,5,0,0"/>
+                            </StackPanel>
+                            <!-- Bukhara -->
+                            <StackPanel VerticalAlignment="Bottom">
+                                <Grid VerticalAlignment="Bottom">
+                                    <Rectangle Width="40" Height="70" Fill="#00796B" Margin="0,0,10,0" HorizontalAlignment="Left"/>
+                                    <Rectangle Width="40" Height="12" Fill="#E53935" Margin="10,0,0,0" HorizontalAlignment="Right"/>
+                                </Grid>
+                                <TextBlock Text="Bukhara" HorizontalAlignment="Center" FontSize="10" Margin="0,5,0,0"/>
+                            </StackPanel>
+                            <!-- Fergana -->
+                            <StackPanel VerticalAlignment="Bottom">
+                                <Grid VerticalAlignment="Bottom">
+                                    <Rectangle Width="40" Height="100" Fill="#00796B" Margin="0,0,10,0" HorizontalAlignment="Left"/>
+                                    <Rectangle Width="40" Height="5" Fill="#E53935" Margin="10,0,0,0" HorizontalAlignment="Right"/>
+                                </Grid>
+                                <TextBlock Text="Fergana" HorizontalAlignment="Center" FontSize="10" Margin="0,5,0,0"/>
+                            </StackPanel>
+                            <!-- Andijan -->
+                            <StackPanel VerticalAlignment="Bottom">
+                                <Grid VerticalAlignment="Bottom">
+                                    <Rectangle Width="40" Height="85" Fill="#00796B" Margin="0,0,10,0" HorizontalAlignment="Left"/>
+                                    <Rectangle Width="40" Height="7" Fill="#E53935" Margin="10,0,0,0" HorizontalAlignment="Right"/>
+                                </Grid>
+                                <TextBlock Text="Andijan" HorizontalAlignment="Center" FontSize="10" Margin="0,5,0,0"/>
+                            </StackPanel>
+                        </UniformGrid>
+                    </Grid>
+                </Border>
+
+                <!-- Recent Activities -->
+                <Border Grid.Row="1" Grid.Column="1" Style="{StaticResource CardStyle}" Margin="0,0,0,20">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <StackPanel>
+                            <TextBlock Text="Recent Activities" FontWeight="Bold" FontSize="16" Foreground="{StaticResource TextPrimaryBrush}"/>
+                            <TextBlock Text="Latest system actions" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}"/>
+                        </StackPanel>
+                        
+                        <StackPanel Grid.Row="1" Margin="0,15,0,0">
+                            <!-- Item 1 -->
+                            <Grid Margin="0,0,0,15">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Ellipse Width="8" Height="8" Fill="#2E7D32" VerticalAlignment="Top" Margin="0,5,10,0"/>
+                                <StackPanel Grid.Column="1">
+                                    <TextBlock Text="Approved loan application" FontWeight="SemiBold" FontSize="13"/>
+                                    <TextBlock Text="John Doe • LN-2024-1245" FontSize="11" Foreground="#777"/>
+                                    <TextBlock Text="10 mins ago" FontSize="10" Foreground="#999"/>
+                                </StackPanel>
+                            </Grid>
+                            <!-- Item 2 -->
+                            <Grid Margin="0,0,0,15">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Ellipse Width="8" Height="8" Fill="#1565C0" VerticalAlignment="Top" Margin="0,5,10,0"/>
+                                <StackPanel Grid.Column="1">
+                                    <TextBlock Text="Updated farmer profile" FontWeight="SemiBold" FontSize="13"/>
+                                    <TextBlock Text="Sarah Smith • FR-8842" FontSize="11" Foreground="#777"/>
+                                    <TextBlock Text="25 mins ago" FontSize="10" Foreground="#999"/>
+                                </StackPanel>
+                            </Grid>
+                            <!-- Item 3 -->
+                            <Grid Margin="0,0,0,15">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Ellipse Width="8" Height="8" Fill="#2E7D32" VerticalAlignment="Top" Margin="0,5,10,0"/>
+                                <StackPanel Grid.Column="1">
+                                    <TextBlock Text="Recorded payment" FontWeight="SemiBold" FontSize="13"/>
+                                    <TextBlock Text="Mike Johnson • LN-2324-1155" FontSize="11" Foreground="#777"/>
+                                    <TextBlock Text="1 hour ago" FontSize="10" Foreground="#999"/>
+                                </StackPanel>
+                            </Grid>
+                            <!-- Item 4 -->
+                            <Grid Margin="0,0,0,15">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Ellipse Width="8" Height="8" Fill="#2E7D32" VerticalAlignment="Top" Margin="0,5,10,0"/>
+                                <StackPanel Grid.Column="1">
+                                    <TextBlock Text="Added new user" FontWeight="SemiBold" FontSize="13"/>
+                                    <TextBlock Text="Admin User • USR-445" FontSize="11" Foreground="#777"/>
+                                    <TextBlock Text="2 hours ago" FontSize="10" Foreground="#999"/>
+                                </StackPanel>
+                            </Grid>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+            </Grid>
+        </Grid>
+    </Grid>
+</Page>
+
+
+

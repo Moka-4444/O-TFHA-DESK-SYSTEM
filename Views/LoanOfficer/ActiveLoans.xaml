@@ -1,0 +1,15 @@
+<Page x:Class="OtfhaLoanSystem.Views.LoanOfficer.ActiveLoans"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      mc:Ignorable="d" 
+      d:DesignHeight="800" d:DesignWidth="1200"
+      Title="ActiveLoans"
+      Background="#F5F7FA"
+      FontFamily="Segoe UI">
+
+    <Grid Margin="30,20,30,20">
+        <TextBlock Text="Active Loans Page" FontSize="24" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}"/>
+    </Grid>
+</Page>

@@ -1,0 +1,46 @@
+<UserControl x:Class="OtfhaLoanSystem.Views.Shared.Sidebar"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             mc:Ignorable="d" 
+             d:DesignHeight="800" d:DesignWidth="260">
+    
+    <Border Background="{StaticResource PrimaryGreenBrush}">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="80"/> <!-- Logo -->
+                <RowDefinition Height="*"/>  <!-- Menu -->
+                <RowDefinition Height="Auto"/> <!-- Bottom/Version -->
+            </Grid.RowDefinitions>
+
+            <!-- Logo Area -->
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="24,0,0,0">
+                <Border Width="32" Height="32" Background="White" CornerRadius="6" Margin="0,0,12,0">
+                    <TextBlock Text="O" Foreground="{StaticResource PrimaryGreenBrush}" FontWeight="Bold" FontSize="20" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Border>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="O'tFha Bank" Foreground="White" FontWeight="Bold" FontSize="16"/>
+                    <TextBlock Text="Agri Loan System" Foreground="#CCFFFFFF" FontSize="11"/>
+                </StackPanel>
+            </StackPanel>
+
+            <!-- Menu Items -->
+            <StackPanel Grid.Row="1" Margin="0,20,0,0">
+                <RadioButton Content="Dashboard" Style="{StaticResource SidebarItemStyle}" IsChecked="True" Click="Dashboard_Click"/>
+                <RadioButton Content="New Loan Application" Style="{StaticResource SidebarItemStyle}" Click="NewLoanApplication_Click"/>
+                <RadioButton Content="Active Loans" Style="{StaticResource SidebarItemStyle}" Click="ActiveLoans_Click"/>
+                <RadioButton Content="Farmer Profiles" Style="{StaticResource SidebarItemStyle}" Click="FarmerProfiles_Click"/>
+                <RadioButton Content="Credit Score / AI" Style="{StaticResource SidebarItemStyle}" Click="CreditScore_Click"/>
+                <RadioButton Content="Analytics &amp; Risk" Style="{StaticResource SidebarItemStyle}" Click="Analytics_Click"/>
+                <RadioButton Content="Payments" Style="{StaticResource SidebarItemStyle}" Click="Payments_Click"/>
+                <RadioButton Content="Notifications" Style="{StaticResource SidebarItemStyle}" Click="Notifications_Click"/>
+                <RadioButton Content="Users &amp; Roles" Style="{StaticResource SidebarItemStyle}" Click="Users_Click"/>
+                <RadioButton Content="System Logs" Style="{StaticResource SidebarItemStyle}" Click="SystemLogs_Click"/>
+                <RadioButton Content="Settings" Style="{StaticResource SidebarItemStyle}" Click="Settings_Click"/>
+            </StackPanel>
+            
+            <TextBlock Grid.Row="2" Text="Version 2.1.0" Foreground="#88FFFFFF" FontSize="10" Margin="24,0,0,20"/>
+        </Grid>
+    </Border>
+</UserControl>

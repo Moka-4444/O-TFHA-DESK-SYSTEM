@@ -1,0 +1,276 @@
+<Page x:Class="OtfhaLoanSystem.Views.LoanOfficer.NotificationsView"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      mc:Ignorable="d" 
+      d:DesignHeight="1200" d:DesignWidth="1500"
+      Title="NotificationsView"
+      Background="#F8FAFC"
+      FontFamily="Segoe UI Variable, Segoe UI">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <Grid MaxWidth="1500" HorizontalAlignment="Center" Margin="30,20,30,40">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/> <!-- Header Area -->
+                <RowDefinition Height="Auto"/> <!-- Main Content -->
+            </Grid.RowDefinitions>
+
+            <!-- HEADER AREA -->
+            <StackPanel Grid.Row="0" Margin="0,0,0,25">
+                <TextBlock Text="Home / Notifications" Foreground="#6B7280" FontSize="12" Margin="0,0,0,5"/>
+                <TextBlock Text="Notifications Center" Foreground="#111827" FontSize="24" FontWeight="SemiBold" Margin="0,0,0,20"/>
+
+                <!-- Tabs -->
+                <StackPanel Orientation="Horizontal">
+                    <!-- Tab 1 (Active) -->
+                    <Grid Width="160" Cursor="Hand" Margin="0,0,10,0">
+                        <TextBlock Text="Send Notifications" VerticalAlignment="Center" HorizontalAlignment="Center" FontWeight="SemiBold" Foreground="#0D6B34" Margin="0,0,0,10"/>
+                        <Rectangle Height="3" VerticalAlignment="Bottom" Fill="#0D6B34"/>
+                    </Grid>
+                    <!-- Tab 2 -->
+                    <Grid Width="150" Cursor="Hand">
+                        <TextBlock Text="Notifications Log" VerticalAlignment="Center" HorizontalAlignment="Center" FontWeight="SemiBold" Foreground="#6B7280" Margin="0,0,0,10"/>
+                    </Grid>
+                </StackPanel>
+                <Rectangle Height="1" Fill="#E5E7EB" Margin="0,-1,0,0"/>
+            </StackPanel>
+
+            <!-- MAIN CONTENT -->
+            <Grid Grid.Row="1">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="3*"/> <!-- Left Column (75%) -->
+                    <ColumnDefinition Width="24"/> <!-- Spacing -->
+                    <ColumnDefinition Width="1*"/> <!-- Right Column (25%) -->
+                </Grid.ColumnDefinitions>
+
+                <!-- LEFT SIDE — SEND NOTIFICATION FORM -->
+                <Border Grid.Column="0" Background="White" CornerRadius="12" Padding="22" VerticalAlignment="Top">
+                    <Border.Effect>
+                        <DropShadowEffect Color="#000000" BlurRadius="4" ShadowDepth="1" Direction="270" Opacity="0.08"/>
+                    </Border.Effect>
+                    <StackPanel>
+                        <TextBlock Text="Create &amp; Send Notification" FontSize="20" FontWeight="SemiBold" Foreground="#111827" Margin="0,0,0,20"/>
+
+                        <!-- SECTION 1 — Recipient Selection -->
+                        <StackPanel Margin="0,0,0,20">
+                            <TextBlock Text="Recipient Type" FontSize="14" Foreground="#374151" Margin="0,0,0,8"/>
+                            <StackPanel Orientation="Horizontal">
+                                <!-- Individual (Active) -->
+                                <Border Background="#F0FDF4" BorderBrush="#0D6B34" BorderThickness="1" CornerRadius="6" Padding="15,10" Margin="0,0,10,0" Cursor="Hand">
+                                    <StackPanel Orientation="Horizontal">
+                                        <Path Data="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" Fill="#0D6B34" Width="16" Height="16" Stretch="Uniform" Margin="0,0,8,0"/>
+                                        <TextBlock Text="Individual Farmer" FontWeight="SemiBold" Foreground="#0D6B34"/>
+                                    </StackPanel>
+                                </Border>
+                                
+                                <!-- Branch -->
+                                <Border Background="White" BorderBrush="#E5E7EB" BorderThickness="1" CornerRadius="6" Padding="15,10" Margin="0,0,10,0" Cursor="Hand">
+                                    <StackPanel Orientation="Horizontal">
+                                        <Path Data="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z" Fill="#6B7280" Width="16" Height="16" Stretch="Uniform" Margin="0,0,8,0"/>
+                                        <TextBlock Text="Branch" FontWeight="SemiBold" Foreground="#6B7280"/>
+                                    </StackPanel>
+                                </Border>
+
+                                <!-- All Farmers -->
+                                <Border Background="White" BorderBrush="#E5E7EB" BorderThickness="1" CornerRadius="6" Padding="15,10" Cursor="Hand">
+                                    <StackPanel Orientation="Horizontal">
+                                        <Path Data="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z" Fill="#6B7280" Width="16" Height="16" Stretch="Uniform" Margin="0,0,8,0"/>
+                                        <TextBlock Text="All Farmers" FontWeight="SemiBold" Foreground="#6B7280"/>
+                                    </StackPanel>
+                                </Border>
+                            </StackPanel>
+                        </StackPanel>
+
+                        <!-- SECTION 2 — Select Farmer Dropdown -->
+                        <StackPanel Margin="0,0,0,20">
+                            <TextBlock Text="Select Farmer" FontSize="14" Foreground="#374151" Margin="0,0,0,8"/>
+                            <ComboBox Height="42" BorderBrush="#E5E7EB" BorderThickness="1" VerticalContentAlignment="Center" Padding="10,0" SelectedIndex="0">
+                                <ComboBox.Resources>
+                                    <Style TargetType="{x:Type Border}">
+                                        <Setter Property="CornerRadius" Value="6"/>
+                                    </Style>
+                                </ComboBox.Resources>
+                                <ComboBoxItem Content="Ahmed Karimov (FR 8842)"/>
+                                <ComboBoxItem Content="John Doe (FR 1234)"/>
+                                <ComboBoxItem Content="Jane Smith (FR 5678)"/>
+                            </ComboBox>
+                        </StackPanel>
+
+                        <!-- SECTION 3 — Notification Category -->
+                        <StackPanel Margin="0,0,0,20">
+                            <TextBlock Text="Notification Category" FontSize="14" Foreground="#374151" Margin="0,0,0,8"/>
+                            <ComboBox Height="42" BorderBrush="#E5E7EB" BorderThickness="1" VerticalContentAlignment="Center" Padding="10,0" SelectedIndex="0">
+                                <ComboBox.Resources>
+                                    <Style TargetType="{x:Type Border}">
+                                        <Setter Property="CornerRadius" Value="6"/>
+                                    </Style>
+                                </ComboBox.Resources>
+                                <ComboBoxItem Content="Payment Reminder"/>
+                                <ComboBoxItem Content="Document Submission"/>
+                                <ComboBoxItem Content="Farm Update"/>
+                                <ComboBoxItem Content="Custom"/>
+                            </ComboBox>
+                        </StackPanel>
+
+                        <!-- SECTION 4 — Message Title -->
+                        <StackPanel Margin="0,0,0,20">
+                            <TextBlock Text="Message Title" FontSize="14" Foreground="#374151" Margin="0,0,0,8"/>
+                            <TextBox Height="42" BorderBrush="#E5E7EB" BorderThickness="1" VerticalContentAlignment="Center" Padding="10,0" Foreground="#111827">
+                                <TextBox.Resources>
+                                    <Style TargetType="{x:Type Border}">
+                                        <Setter Property="CornerRadius" Value="6"/>
+                                    </Style>
+                                </TextBox.Resources>
+                            </TextBox>
+                        </StackPanel>
+
+                        <!-- SECTION 5 — Message Body -->
+                        <StackPanel Margin="0,0,0,20">
+                            <TextBlock Text="Message Body" FontSize="14" Foreground="#374151" Margin="0,0,0,8"/>
+                            <TextBox Height="160" BorderBrush="#E5E7EB" BorderThickness="1" Padding="10" TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto" Foreground="#111827">
+                                <TextBox.Resources>
+                                    <Style TargetType="{x:Type Border}">
+                                        <Setter Property="CornerRadius" Value="6"/>
+                                    </Style>
+                                </TextBox.Resources>
+                            </TextBox>
+                        </StackPanel>
+
+                        <!-- SECTION 6 — Delivery Channels -->
+                        <StackPanel Margin="0,0,0,20">
+                            <TextBlock Text="Delivery Channels" FontSize="14" Foreground="#374151" Margin="0,0,0,8"/>
+                            <StackPanel Orientation="Horizontal">
+                                <CheckBox Content="SMS" Margin="0,0,20,0" IsChecked="True" VerticalContentAlignment="Center"/>
+                                <CheckBox Content="Email" Margin="0,0,20,0" IsChecked="True" VerticalContentAlignment="Center"/>
+                                <CheckBox Content="In-App Notification" VerticalContentAlignment="Center"/>
+                            </StackPanel>
+                        </StackPanel>
+
+                        <!-- SECTION 7 — Schedule -->
+                        <StackPanel Margin="0,0,0,30">
+                            <TextBlock Text="Schedule" FontSize="14" Foreground="#374151" Margin="0,0,0,8"/>
+                            <StackPanel Orientation="Horizontal">
+                                <RadioButton Content="Send Now" GroupName="Schedule" IsChecked="True" Margin="0,0,20,0" VerticalContentAlignment="Center"/>
+                                <RadioButton Content="Schedule for Later" GroupName="Schedule" VerticalContentAlignment="Center"/>
+                                <DatePicker Margin="15,0,0,0" Width="150" Height="30" VerticalContentAlignment="Center"/>
+                            </StackPanel>
+                        </StackPanel>
+
+                        <!-- BUTTONS -->
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="20"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <Button Grid.Column="0" Content="Save as Draft" Height="46" Background="White" BorderBrush="#E5E7EB" BorderThickness="1" Foreground="#374151" FontWeight="SemiBold">
+                                <Button.Resources>
+                                    <Style TargetType="Border">
+                                        <Setter Property="CornerRadius" Value="6"/>
+                                    </Style>
+                                </Button.Resources>
+                            </Button>
+
+                            <Button Grid.Column="2" Content="Send Notification" Height="46" Background="#0D6B34" BorderThickness="0" Foreground="White" FontWeight="SemiBold">
+                                <Button.Resources>
+                                    <Style TargetType="Border">
+                                        <Setter Property="CornerRadius" Value="6"/>
+                                    </Style>
+                                </Button.Resources>
+                            </Button>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- RIGHT SIDE — PREVIEW + STATS + TEMPLATES -->
+                <StackPanel Grid.Column="2">
+                    <!-- CARD 1 — Preview -->
+                    <Border Background="White" CornerRadius="12" Padding="20" Margin="0,0,0,20">
+                        <Border.Effect>
+                            <DropShadowEffect Color="#000000" BlurRadius="4" ShadowDepth="1" Direction="270" Opacity="0.08"/>
+                        </Border.Effect>
+                        <StackPanel>
+                            <TextBlock Text="Preview" FontSize="16" FontWeight="SemiBold" Foreground="#111827" Margin="0,0,0,15"/>
+                            <Border Background="#F3F4F6" CornerRadius="8" Padding="15" MinHeight="100">
+                                <StackPanel Orientation="Horizontal">
+                                    <Path Data="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2zm-2 1H8v-6c0-2.48 1.51-4.5 4-4.5s4 2.02 4 4.5v6z" Fill="#9CA3AF" Width="20" Height="20" Stretch="Uniform" VerticalAlignment="Top" Margin="0,0,10,0"/>
+                                    <StackPanel>
+                                        <TextBlock Text="Notification Title" FontWeight="Bold" Foreground="#374151" FontSize="13"/>
+                                        <TextBlock Text="Your message will appear here once you start typing." FontSize="12" Foreground="#6B7280" TextWrapping="Wrap" Margin="0,4,0,0"/>
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- CARD 2 — Statistics -->
+                    <Border Background="White" CornerRadius="12" Padding="20" Margin="0,0,0,20">
+                        <Border.Effect>
+                            <DropShadowEffect Color="#000000" BlurRadius="4" ShadowDepth="1" Direction="270" Opacity="0.08"/>
+                        </Border.Effect>
+                        <StackPanel>
+                            <TextBlock Text="Statistics (This Month)" FontSize="16" FontWeight="SemiBold" Foreground="#111827" Margin="0,0,0,15"/>
+                            
+                            <Grid Margin="0,0,0,15">
+                                <TextBlock Text="Total Sent" Foreground="#6B7280"/>
+                                <TextBlock Text="12,543" FontWeight="Bold" Foreground="#111827" HorizontalAlignment="Right"/>
+                            </Grid>
+
+                            <StackPanel Margin="0,0,0,15">
+                                <Grid Margin="0,0,0,5">
+                                    <TextBlock Text="Delivery Rate" FontSize="12" Foreground="#6B7280"/>
+                                    <TextBlock Text="98%" FontSize="12" FontWeight="Bold" Foreground="#111827" HorizontalAlignment="Right"/>
+                                </Grid>
+                                <ProgressBar Value="98" Height="8" Foreground="#22C55E" Background="#F1F5F9" BorderThickness="0">
+                                    <ProgressBar.Resources>
+                                        <Style TargetType="Border">
+                                            <Setter Property="CornerRadius" Value="4"/>
+                                        </Style>
+                                    </ProgressBar.Resources>
+                                </ProgressBar>
+                            </StackPanel>
+
+                            <StackPanel>
+                                <Grid Margin="0,0,0,5">
+                                    <TextBlock Text="Open Rate" FontSize="12" Foreground="#6B7280"/>
+                                    <TextBlock Text="65%" FontSize="12" FontWeight="Bold" Foreground="#111827" HorizontalAlignment="Right"/>
+                                </Grid>
+                                <ProgressBar Value="65" Height="8" Foreground="#2563EB" Background="#F1F5F9" BorderThickness="0">
+                                    <ProgressBar.Resources>
+                                        <Style TargetType="Border">
+                                            <Setter Property="CornerRadius" Value="4"/>
+                                        </Style>
+                                    </ProgressBar.Resources>
+                                </ProgressBar>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- CARD 3 — Quick Templates -->
+                    <Border Background="White" CornerRadius="12" Padding="20">
+                        <Border.Effect>
+                            <DropShadowEffect Color="#000000" BlurRadius="4" ShadowDepth="1" Direction="270" Opacity="0.08"/>
+                        </Border.Effect>
+                        <StackPanel>
+                            <TextBlock Text="Quick Templates" FontSize="16" FontWeight="SemiBold" Foreground="#111827" Margin="0,0,0,15"/>
+
+                            <Border BorderBrush="#E5E7EB" BorderThickness="1" CornerRadius="6" Padding="10" Margin="0,0,0,10" Background="White" Cursor="Hand">
+                                <TextBlock Text="Payment Due Reminder" FontWeight="SemiBold" Foreground="#374151"/>
+                            </Border>
+
+                            <Border BorderBrush="#E5E7EB" BorderThickness="1" CornerRadius="6" Padding="10" Margin="0,0,0,10" Background="White" Cursor="Hand">
+                                <TextBlock Text="Document Submission" FontWeight="SemiBold" Foreground="#374151"/>
+                            </Border>
+
+                            <Border BorderBrush="#E5E7EB" BorderThickness="1" CornerRadius="6" Padding="10" Background="White" Cursor="Hand">
+                                <TextBlock Text="Loan Approved" FontWeight="SemiBold" Foreground="#374151"/>
+                            </Border>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Grid>
+        </Grid>
+    </ScrollViewer>
+</Page>
